@@ -12,6 +12,7 @@ jobs:
       - run: unzip ultron-mobile*.zip -d proje
       - run: sed -i 's/--template blank/--template blank@sdk-54/' proje/kur.sh
       - run: sed -i 's|react-native-sherpa-onnx@0.3|& @dr.pogodin/react-native-fs@2.34.0|' proje/kur.sh
+      - run: sed -i '/npx expo prebuild/a echo >> android/gradle.properties; echo "android.packagingOptions.pickFirsts=**/*.so" >> android/gradle.properties' proje/kur.sh
       - run: bash proje/kur.sh android
         env:
           ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
